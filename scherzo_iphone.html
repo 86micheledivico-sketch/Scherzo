@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#050505">
+<title>Aggiornamento sistema</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050505;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:grid;place-items:center;overflow:hidden}
+main{width:min(100%,520px);min-height:100svh;padding:34px 25px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.logo{font-size:58px;margin-bottom:26px;filter:drop-shadow(0 0 18px #3b82f6)}
+h1{font-size:24px;font-weight:600;margin:0 0 12px}
+.sub{color:#a1a1aa;font-size:15px;line-height:1.5;margin:0 0 28px}
+.track{width:85%;height:7px;background:#27272a;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:#60a5fa;border-radius:20px;animation:load 6s linear forwards}
+@keyframes load{to{width:100%}}
+.status{margin-top:14px;color:#a1a1aa;font-size:13px}
+.log{margin-top:30px;color:#73737d;font:12px/1.8 ui-monospace,monospace;text-align:left;width:90%;min-height:82px}
+.glitch{animation:glitch .16s steps(2) 8}
+@keyframes glitch{0%{transform:translate(0);filter:none}25%{transform:translate(3px,-1px);filter:hue-rotate(90deg)}50%{transform:translate(-3px,1px);filter:contrast(2)}75%{transform:translate(2px,2px);filter:hue-rotate(-90deg)}}
+.reveal{display:none}
+.reveal.show{display:flex;animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.emoji{font-size:76px;margin-bottom:14px}
+.joke{font-size:clamp(30px,8vw,42px);font-weight:850;line-height:1.05;margin:0 0 12px}
+.yellow{color:#facc15}
+.note{color:#a1a1aa;font-size:14px;line-height:1.5}
+button{margin-top:22px;border:1px solid #52525b;background:#18181b;color:white;border-radius:999px;padding:12px 18px;font-size:14px}
+button:active{transform:scale(.98)}
+.small{position:absolute;bottom:15px;color:#52525b;font-size:10px}
+</style>
+</head>
+<body>
+<main id="screen">
+  <section id="progress">
+    <div class="logo">◉</div>
+    <h1>Verifica integrità del sistema</h1>
+    <p class="sub">Non chiudere questa schermata.<br>È in corso una procedura di controllo.</p>
+    <div class="track"><div class="fill"></div></div>
+    <div class="status" id="status">Inizializzazione…</div>
+    <div class="log" id="log">› Avvio diagnostica<br>› Controllo componenti…</div>
+  </section>
+  <section class="reveal" id="reveal">
+    <div>
+      <div class="emoji">😂</div>
+      <p class="joke">CI SEI<br><span class="yellow">CASCATO!</span></p>
+      <p class="note">Nessun problema al telefono.<br>Era soltanto uno scherzo! 😈</p>
+      <button id="sound">Attiva effetto sonoro</button>
+    </div>
+  </section>
+  <div class="small">Simulazione scherzosa — nessuna modifica al dispositivo</div>
+</main>
+<script>
+const status=document.getElementById('status');
+const log=document.getElementById('log');
+const screen=document.getElementById('screen');
+const messages=[
+  ['Analisi memoria…','› Scansione memoria<br>› Verifica processi…'],
+  ['Rilevata anomalia temporanea…','› Processo inatteso rilevato<br>› Avvio controllo aggiuntivo…'],
+  ['Ripristino interfaccia…','› Preparazione schermata<br>› Quasi terminato…']
+];
+let i=0;
+const timer=setInterval(()=>{
+  if(i<messages.length){status.textContent=messages[i][0];log.innerHTML=messages[i][1];i++;}
+  else{
+    clearInterval(timer);
+    screen.classList.add('glitch');
+    document.getElementById('progress').style.display='none';
+    document.getElementById('reveal').classList.add('show');
+  }
+},1700);
+document.getElementById('sound').addEventListener('click',()=>{
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;
+    const c=new C(),o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(660,c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(880,c.currentTime+.18);
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.15,c.currentTime+.03);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.45);
+    o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.46);
+  }catch(e){}
+});
+</script>
+</body>
+</html>
